@@ -4,7 +4,7 @@ import { Country } from '../../Shared/Models/country';
 import { RouterLink } from '@angular/router';
 import { PopulationPipePipe } from '../../pipes/population-pipe-pipe';
 import { IndependentPipePipe } from '../../pipes/independent-pipe-pipe';
-
+import {Saved} from '../../Services/saved';
 @Component({
   imports: [RouterLink, PopulationPipePipe, IndependentPipePipe],
   selector: 'app-country-detail',
@@ -16,6 +16,7 @@ export class CountryDetail {
   // setting name to
   name = input.required<string>();
   country = computed(() => this.countryService.getByName(this.name()));
+  protected saved = inject(Saved);
   opened?:Date;
   ngOnInit() {
     this.opened = new Date();

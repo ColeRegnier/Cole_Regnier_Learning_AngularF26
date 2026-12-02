@@ -41,7 +41,10 @@ Lifecycle
 I dont have a constructor in my details component but if i did it would throw errors because "the house is still being built" so you cant retrieve the id because there is none yet
 the on destroy ran when going back to homepage so I assume that router destroys the component page when you leave it. 
 
-
+What I chose to store
+I chose to store the countries for saved cause that was obvious and what it was based on. Second i chose to store dark mode settings cause it seemed pretty simple and also i didnt apply any css or anything yet so it doesnt do anything just 
+change some text on the app template.
+Dont store secret stuff like passwords, tokens or api_keys cause the page can be read by any script with access to it.
 
 
 ## Development server

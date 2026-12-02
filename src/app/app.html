@@ -8,12 +8,16 @@
   @if (isLoading()) {
     <p>Loading...</p>
   } @else {
+    <h3>real fake dark mode status: {{dark() ? 'fake darkmode' : 'real lightmode'}}</h3>
+    <button (click)="toggleDark()">toggle mode</button>
+    <a routerLink="/saved"><button>Saved Countries</button></a>
     <button (click)="guard.toggle()">@if (guard.guardEnabled() === true) {
       Unlock Editing
     } @else {Lock Editing} </button>
     <a routerLink="/add" routerLinkActive = "active"><button>Add Country</button></a>
     <h3>Countries</h3>
   }
+
 </div>
 
 

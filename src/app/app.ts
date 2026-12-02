@@ -1,17 +1,17 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import {Brewery} from './Shared/Models/brewery';
-import {Country} from './Shared/Models/country';
+import { Brewery } from './Shared/Models/brewery';
+import { Country } from './Shared/Models/country';
 import { count } from 'rxjs';
 import { CountryList } from './Components/country-list/country-list';
-import {GuardService} from './Services/guard-service';
+import { GuardService } from './Services/guard-service';
 import { LoadingService } from './Services/loading';
 import { ErrorService } from './Services/error';
 
-const name = "Cole";
-const assignmentNum = "2";
+const name = 'Cole';
+const assignmentNum = '2';
 @Component({
-  imports: [RouterOutlet, CountryList, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -64,4 +64,33 @@ export class App {
     { name: 'French Polynesia', population: 2787861, independent: false },
   ];
   protected readonly errorService = inject(ErrorService);
+  // dark mode code
+  protected dark = signal(load());
+
+  constructor() {
+    effect(() => {
+      const dark = this.dark();
+      try {
+        localStorage.setItem('countryApp.dark', String(dark));
+      } catch {
+
+      }
+    });
+  }
+  protected toggleDark(){
+    this.dark.update(dark => !dark);
+  }
+
+}
+
+
+function load(): boolean {
+  try {
+    if (localStorage.getItem('countryApp.dark') === 'true') {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
 }

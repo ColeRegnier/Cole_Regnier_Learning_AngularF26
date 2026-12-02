@@ -12,6 +12,10 @@ import { DeleteCountryConfirm } from '../../directives/delete-country-confirm';
   selector: 'app-country-list-item',
   styleUrl: './country-list-item.css',
   templateUrl: './country-list-item.html',
+  hostDirectives: [{
+    directive: CountryDirective,
+    inputs: ['appCountryDirective: highlightColor']
+  },],
 })
 export class CountryListItem {
   // parent must pass country to this class

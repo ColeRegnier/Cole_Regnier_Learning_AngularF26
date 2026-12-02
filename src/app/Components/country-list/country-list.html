@@ -27,7 +27,7 @@
     @for (country of countryList(); track country.name){
       <!--Passing parent property "country" into child country-list-item as [country] -->
       <app-country-list-item [country]="country"
-                             appCountryDirective="purple"
+                             highlightColor="purple"
                              (ContentEvent)="onContentEvent($event)">
 
       </app-country-list-item>

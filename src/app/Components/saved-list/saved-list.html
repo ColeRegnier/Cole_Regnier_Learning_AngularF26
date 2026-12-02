@@ -1,0 +1,10 @@
+<h2>Saved</h2>
+@if (savedCountries().length===0){
+  <h1>NOTHING SAVED YET</h1>
+} @else {
+  <ul>
+    @for(country of savedCountries(); track country.name) {
+      <li><a [routerLink]="['/countries', country.name ]">{{country.name}}</a></li>
+    }
+  </ul>
+}

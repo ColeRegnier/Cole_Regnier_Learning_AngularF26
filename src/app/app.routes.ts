@@ -23,6 +23,12 @@ export const routes: Routes = [
       import('./Components/country-form/country-form').then((m) => m.CountryForm),
     canActivate: [editGuardGuard],
   },
+  // saved route.
+  {
+    path: 'saved',
+    loadComponent: () =>
+      import('./Components/saved-list/saved-list').then((m) => m.SavedList),
+  },
     // dont think this needs to be lazy loaded
   { path: '**', redirectTo: 'countries', pathMatch: 'full' },
 ];
