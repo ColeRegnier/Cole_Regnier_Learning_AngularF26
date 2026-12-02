@@ -17,8 +17,10 @@
 }
     <p>Removals and edits are only saved locally.</p>
   <div class = "removBtn">
+    <!--just calling onClick method since it already just selects the component and deletes. -->
+      <button appDeleteCountryConfirm="Delete Country?"
 
-      <button class = clickable (click) ="onClick()">Remove</button>
+      (confirmed)="onClick()">Remove</button>
     <!-- hacky loser suck way of making clickable button easy style instead of click events-->
     <a appCountryDirective="orange" [routerLink]="['/countries',country().name]"><button>Details</button> </a>
   </div>

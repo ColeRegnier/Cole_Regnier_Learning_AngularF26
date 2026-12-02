@@ -4,10 +4,11 @@ import {ContentEvent} from '../../Shared/Models/content-event';
 import { RouterLink } from '@angular/router';
 import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { CountryDirective } from '../../directives/country-directive';
+import { DeleteCountryConfirm } from '../../directives/delete-country-confirm';
 
 
 @Component({
-  imports: [RouterLink, TitleCasePipe, UpperCasePipe, CountryDirective],
+  imports: [RouterLink, TitleCasePipe, UpperCasePipe, CountryDirective, DeleteCountryConfirm],
   selector: 'app-country-list-item',
   styleUrl: './country-list-item.css',
   templateUrl: './country-list-item.html',
