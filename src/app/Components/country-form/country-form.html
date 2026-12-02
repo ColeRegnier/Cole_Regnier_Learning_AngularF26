@@ -28,7 +28,7 @@
       <h3>A country cannot border itself idiot</h3>
     }
   </label>
-  <button type="submit" [disabled]="countryForm.invalid">
+  <button type="submit" [disabled]="countryForm.invalid" appCountryDirective="pink">
     {{isEditMode() ? 'Save changes' : 'Add country'}}
   </button>
 </form>

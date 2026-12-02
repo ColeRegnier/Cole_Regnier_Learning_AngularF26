@@ -18,6 +18,7 @@ import {
 } from '@angular/forms';
 import { CountryService } from '../../Services/country';
 import { Country } from '../../Shared/Models/country';
+import { CountryDirective } from '../../directives/country-directive';
 //takes control value can return a null value
 //
 export function validateNotBlank(control:AbstractControl):ValidationErrors  | null{
@@ -51,7 +52,7 @@ export function validateBorderNotSelf(control: AbstractControl): ValidationError
 }
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CountryDirective],
   selector: 'app-country-form',
   styleUrl: './country-form.css',
   templateUrl: './country-form.html',
@@ -115,7 +116,9 @@ export class CountryForm {
     });
     //we yse afterNextRender to call focus() because constructor builds the logic of the component but the html template hasnt been made or rendered yet. In this case the the next render would be the first render. if it were on
     // onInit it would run before the html was created and couldnt access the html elements because of that.
-    afterNextRender(()=>{ this.firstField()?.nativeElement.focus();});
+    afterNextRender(() => {
+      this.firstField()?.nativeElement.focus();
+    });
   }
 
   protected onSubmit() {

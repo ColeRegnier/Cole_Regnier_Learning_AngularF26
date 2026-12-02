@@ -20,7 +20,7 @@
 
       <button class = clickable (click) ="onClick()">Remove</button>
     <!-- hacky loser suck way of making clickable button easy style instead of click events-->
-    <a [routerLink]="['/countries',country().name]"><button>Details</button> </a>
+    <a appCountryDirective="orange" [routerLink]="['/countries',country().name]"><button>Details</button> </a>
   </div>
 </div>
 @switch (country().independent){

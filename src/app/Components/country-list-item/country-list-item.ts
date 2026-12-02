@@ -3,10 +3,11 @@ import { Country} from '../../Shared/Models/country';
 import {ContentEvent} from '../../Shared/Models/content-event';
 import { RouterLink } from '@angular/router';
 import { TitleCasePipe, UpperCasePipe } from '@angular/common';
+import { CountryDirective } from '../../directives/country-directive';
 
 
 @Component({
-  imports: [RouterLink, TitleCasePipe, UpperCasePipe ],
+  imports: [RouterLink, TitleCasePipe, UpperCasePipe, CountryDirective],
   selector: 'app-country-list-item',
   styleUrl: './country-list-item.css',
   templateUrl: './country-list-item.html',

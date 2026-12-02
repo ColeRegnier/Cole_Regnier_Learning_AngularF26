@@ -5,8 +5,9 @@ import {ContentEvent} from '../../Shared/Models/content-event';
 import { CountryService} from '../../Services/country';
 import { COUNTRY_CONFIG } from '../../Shared/country-config';
 import { PercentPipe, TitleCasePipe } from '@angular/common';
+import { CountryDirective } from '../../directives/country-directive';
 @Component({
-  imports: [CountryListItem, PercentPipe],
+  imports: [CountryListItem, PercentPipe, CountryDirective],
   selector: 'app-country-list',
   styleUrl: './country-list.css',
   templateUrl: './country-list.html',
