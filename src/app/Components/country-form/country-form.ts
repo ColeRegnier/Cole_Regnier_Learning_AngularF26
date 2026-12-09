@@ -23,6 +23,7 @@ import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/ma
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
 //takes control value can return a null value
 //
 export function validateNotBlank(control:AbstractControl):ValidationErrors  | null{
@@ -73,6 +74,7 @@ export function validateBorderNotSelf(control: AbstractControl): ValidationError
   templateUrl: './country-form.html',
 })
 export class CountryForm {
+  private snackbar = inject(MatSnackBar);
   private formbuilder = inject(FormBuilder);
   private countryService = inject(CountryService);
   private firstField = viewChild<ElementRef>('firstField');
@@ -155,5 +157,6 @@ export class CountryForm {
     } else {
       this.countryService.addCountry(country);
     }
+    this.snackbar.open(this.isEditMode() ? 'country updated' : 'country added' , 'close' , {duration: 400});
   }
 }

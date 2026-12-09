@@ -1,4 +1,5 @@
-import { effect, Service, signal } from '@angular/core';
+import { effect, inject, Service, signal } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 function load(): string[]{
   try {
@@ -15,6 +16,7 @@ function load(): string[]{
 @Service()
 // why does guard automatically append guard to the name but service doesnt. i feel like i am going crazy
 export class Saved {
+  private snackBar = inject(MatSnackBar);
   private save = signal(load());
   readonly saved = this.save.asReadonly();
 
@@ -32,7 +34,9 @@ export class Saved {
     // using update so the signal gets changed and the effect reruns.
     // list.filter only runs if includes(id) is true
     // else it just creats a new list with the name at the end this is good cause the effect will also be called instead of modify the original array which wouldnt.
+    let wasSaved = this.isSaved(name);
     this.save.update(list=>list.includes(name)?list.filter(item=>item !== name) :[...list,name]);
+    this.snackBar.open(wasSaved ? `${name} removed from saved` :`${name} saved`, 'close' , {duration: 400});
   }
   isSaved(name:string) {
     return this.saved().includes(name);

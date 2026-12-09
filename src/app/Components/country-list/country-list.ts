@@ -8,6 +8,7 @@ import { PercentPipe, TitleCasePipe } from '@angular/common';
 import { CountryDirective } from '../../directives/country-directive';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
 @Component({
   imports: [CountryListItem, PercentPipe, CountryDirective, MatProgressSpinner, MatPaginator],
   selector: 'app-country-list',
@@ -22,6 +23,7 @@ export class CountryList {
   error = this.countryService.error;
   protected countriesSorted = this.countryService.secondComputed;
   protected countryListConfig = this.countryService.countryListConfig;
+  protected snackBar= inject(MatSnackBar);
   protected onContentEvent($event: ContentEvent) {
     console.log('=== $event: ' + $event + ' ===');
     if ($event.action === 'accept-independence') {
@@ -29,6 +31,7 @@ export class CountryList {
     } else if ($event.action === 'deny-independence') {
       console.log('Deny Independence');
     } else if ($event.action === 'select') {
+      this.snackBar.open(`${$event.name} deleted`, 'close', {duration: 400});
       console.log('Selected:', $event.name);
       this.countryService.removeCountry($event.name);
     }

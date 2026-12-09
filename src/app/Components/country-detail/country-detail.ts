@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { PopulationPipePipe } from '../../pipes/population-pipe-pipe';
 import { IndependentPipePipe } from '../../pipes/independent-pipe-pipe';
 import {Saved} from '../../Services/saved';
+import { MatSnackBar } from '@angular/material/snack-bar';
 @Component({
   imports: [RouterLink, PopulationPipePipe, IndependentPipePipe],
   selector: 'app-country-detail',
@@ -16,6 +17,7 @@ export class CountryDetail {
   // setting name to
   name = input.required<string>();
   country = computed(() => this.countryService.getByName(this.name()));
+  protected snackBar = inject(MatSnackBar);
   protected saved = inject(Saved);
   opened?:Date;
   ngOnInit() {

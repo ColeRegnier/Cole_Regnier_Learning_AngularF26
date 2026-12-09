@@ -55,7 +55,9 @@ uhh it looks nice idkk what else i need to say
 4 mat spinner : country-list.html 
 5 mat pagination : country-list.html
 
-I used client side cause my api lacks documentation for it and also Im not going to lie I think it would be way harder cause of local deletes and adds
+I used client side cause my api lacks documentation for it and also Im not going to lie I think it would be way harder cause of local deletes and add s
+![Screenshot 2026-12-09 025726.png](Screenshot%202026-12-09%20025726.png)
+![Screenshot 2026-12-09 025756.png](Screenshot%202026-12-09%20025756.png)
 ## Development server
 
 To start a local development server, run:
