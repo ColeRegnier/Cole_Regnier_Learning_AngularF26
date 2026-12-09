@@ -1,4 +1,4 @@
-$boxColor: #8A2BE2FF;
+$boxColor: var(--mat-sys-primary);
 
 
 .container{
@@ -42,9 +42,9 @@ $boxColor: #8A2BE2FF;
   gap: 20px;
 }
 @media (max-width:900px) {
-  $boxColor: blue;
+  // part1 step 6
   .countryList {
-    border-color: blue;
+    border-color: var(--mat-sys-tertiary);
     padding: 0;
     margin: 0;
     gap: 0;

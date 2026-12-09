@@ -46,7 +46,8 @@ I chose to store the countries for saved cause that was obvious and what it was 
 change some text on the app template.
 Dont store secret stuff like passwords, tokens or api_keys cause the page can be read by any script with access to it.
 
-
+Angular material. hex: #943BB4
+uhh it looks nice idkk what else i need to say
 ## Development server
 
 To start a local development server, run:

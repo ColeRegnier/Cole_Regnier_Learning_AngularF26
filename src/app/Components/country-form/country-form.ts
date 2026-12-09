@@ -19,6 +19,10 @@ import {
 import { CountryService } from '../../Services/country';
 import { Country } from '../../Shared/Models/country';
 import { CountryDirective } from '../../directives/country-directive';
+import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
+import { MatCheckbox } from '@angular/material/checkbox';
+import { MatButton } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
 //takes control value can return a null value
 //
 export function validateNotBlank(control:AbstractControl):ValidationErrors  | null{
@@ -52,7 +56,18 @@ export function validateBorderNotSelf(control: AbstractControl): ValidationError
 }
 
 @Component({
-  imports: [ReactiveFormsModule, CountryDirective],
+  imports: [
+    ReactiveFormsModule,
+    CountryDirective,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    MatHint,
+    MatError,
+    MatCheckbox,
+    MatButton,
+    RouterLink,
+  ],
   selector: 'app-country-form',
   styleUrl: './country-form.css',
   templateUrl: './country-form.html',

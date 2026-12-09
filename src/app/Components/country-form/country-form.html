@@ -1,34 +1,46 @@
 <h2>{{ isEditMode() ? 'Edit Country' : 'Add Country'}}</h2>
 <form class = "country-form" [formGroup]="countryForm" (ngSubmit)="onSubmit()">
-  <label>Country Name
-    <input type="text" formControlName="name" #firstField>
-  </label>
 
-  @if (countryForm.controls.name.touched && countryForm.controls.name.invalid) {
-    <p>COUNTRY NAME IS REQUIRED</p>
-  }
-  <label>Population Number
-    <input type="number" formControlName="population" >
-  </label>
-  <!-- if the form field is empty put form require else if its not below minumum amount diplay its below the minimum -->
-  @if (countryForm.controls.population.touched && countryForm.controls.population.hasError('required')) {
-    <p>POPULATION REQUIRED</p>
-  } @else if (countryForm.controls.population.touched && countryForm.controls.population.hasError('min')){
-    <p>Population must be atleast 500.</p>
-  }
-  <label >
-    Independent
-    <input type="checkbox" formControlName="independent">
-  </label>
+  <mat-form-field>
+    <mat-label>Country Name </mat-label>
+      <input matInput type="text" formControlName="name" #firstField>
+    <mat-hint> Atleast 4 characters</mat-hint>
 
-  <label>
-  Borders
-    <input formControlName="borders">
-    @if (countryForm.controls.name.touched && countryForm.controls.borders.touched && countryForm.hasError('validateBorderNotSelf')) {
-      <h3>A country cannot border itself idiot</h3>
+    @if (countryForm.controls.name.hasError('required')) {
+      <mat-error> COUNTRY NAME IS REQUIRED</mat-error>D
+    } @else if (countryForm.controls.name.hasError('minLength')){
+      <mat-error> Country name is too short</mat-error>
+    } @else if (countryForm.controls.name.hasError('blank')){
+      <mat-error>Country name must like exist</mat-error>
+    } @else if(countryForm.controls.name.hasError('name')){
+      <mat-error>Country already exists</mat-error>
     }
-  </label>
-  <button type="submit" [disabled]="countryForm.invalid" appCountryDirective="pink">
+  </mat-form-field>
+
+  <mat-form-field>
+  <mat-label>Population Number  </mat-label>
+    <input matInput type="number" formControlName="population" >
+  <!-- if the form field is empty put form require else if its not below minumum amount diplay its below the minimum -->
+  @if (countryForm.controls.population.hasError('required')) {
+    <mat-error>No population entered</mat-error>
+  } @else if (countryForm.controls.population.hasError('min')){
+    <mat-error>Population must be atleast 500</mat-error>
+  }
+  </mat-form-field>
+
+  <mat-checkbox formControlName="independent">Independent</mat-checkbox>
+
+  <mat-form-field>
+    <mat-label>Borders</mat-label>
+    <input matInput formControlName="borders">
+    <mat-hint>comma seperated values </mat-hint>
+  </mat-form-field>
+    @if (countryForm.controls.name.touched && countryForm.controls.borders.touched && countryForm.hasError('validateBorderNotSelf')) {
+      <mat-hint>A country cannot border itself idiot</mat-hint>
+    }
+
+  <button matButton="outlined" type="button" routerLink="/countries">return</button>
+  <button matButton="filled" type="submit" [disabled]="countryForm.invalid" appCountryDirective="pink">
     {{isEditMode() ? 'Save changes' : 'Add country'}}
   </button>
 </form>
