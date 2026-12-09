@@ -39,7 +39,7 @@ export class CountryList {
   protected pageSizeOptions = [5, 10, 25];
   //slicing the full list
   protected pagedCountries = computed(() => {
-    let total = this.countryList.length;
+    let total = this.countryList().length;
     // last page
     // minus 1 cause the paginateroror starts at 0 like an array
     let lastPage = Math.max(0, Math.ceil(total / this.pageSize()) - 1);
