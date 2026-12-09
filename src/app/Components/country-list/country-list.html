@@ -2,7 +2,7 @@
 <p>{{config.apiBaseUrl}}</p>
 <div class =  "container">
   @if (isLoading()) {
-    <p>loading countries</p>
+    <mat-progress-spinner mode="indeterminate" diameter="50" aria-label="Loading Countries"/>
   } @else if (error()){
     <p>Could not load countries </p>
     <pre>{{error()}}</pre>

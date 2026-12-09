@@ -48,6 +48,12 @@ Dont store secret stuff like passwords, tokens or api_keys cause the page can be
 
 Angular material. hex: #943BB4
 uhh it looks nice idkk what else i need to say
+
+1 mat toolbar : app.html
+2 mat card : country-list-item.html
+3 mat chipset : country-list-item.html
+4 mat spinner : country-list.html 
+5 mat pagination : 
 ## Development server
 
 To start a local development server, run:

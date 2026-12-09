@@ -1,35 +1,42 @@
 <!-- route link for each list item element that finds it based on country.name -->
 
-<div class = "country-list" >
-  <div>
-<h1>{{country().name | titlecase}}</h1>
-<h2>{{country().population}}</h2>
+<mat-card class = "country-list" >
+    <mat-card-header>
+      <mat-card-title>{{country().name | titlecase}}</mat-card-title>
+      <mat-card-subtitle>{{country().population}}</mat-card-subtitle>
+    </mat-card-header>
+
 <!--checking if borders has a length if it doesnt then dont display borders (island nations)-->
-@if (country().borders?.length) {
-  <h3>Bordering countries of {{country().name}}</h3>
-  <ul>
-    @for (border of country().borders; track border) {
-      <li>{{border | uppercase}}</li>
-    }
+    <mat-card-content>
+      @if (country().borders?.length) {
+        <h3>Bordering countries of {{country().name}}</h3>
+        <mat-chip-set aria-label="bordering countries">
 
-  </ul>
+          @for (border of country().borders; track border) {
+            <mat-chip>{{border | uppercase}}</mat-chip>
+          }
 
-}
-    <p>Removals and edits are only saved locally.</p>
-  <div class = "removBtn">
+        </mat-chip-set>
+      }
+      @switch (country().independent){
+        @case (true){<span (click) ="deny(); $event.stopPropagation()">This country is independent</span>}
+        @case (false){<span (click) = "accept(); $event.stopPropagation()">This country is not independent</span>}
+
+      }
+      <p>Removals and edits are only saved locally.</p>
+    </mat-card-content>
+
+
+  <mat-card-actions class = "removBtn">
     <!--just calling onClick method since it already just selects the component and deletes. -->
-      <button appDeleteCountryConfirm="Delete Country?"
+      <button matButton="outlined" appDeleteCountryConfirm="Delete Country?"
 
       (confirmed)="onClick()">Remove</button>
     <!-- hacky loser suck way of making clickable button easy style instead of click events-->
-    <a appCountryDirective="orange" [routerLink]="['/countries',country().name]"><button>Details</button> </a>
-  </div>
-</div>
-@switch (country().independent){
-  @case (true){<span (click) ="deny(); $event.stopPropagation()">This country is independent</span>}
-  @case (false){<span (click) = "accept(); $event.stopPropagation()">This country is not independent</span>}
+    <a matButton="filled" appCountryDirective="orange" [routerLink]="['/countries',country().name]">Details </a>
 
-}
+  </mat-card-actions>
 
-</div>
+
+</mat-card>
 

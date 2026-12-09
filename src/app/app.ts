@@ -7,11 +7,13 @@ import { CountryList } from './Components/country-list/country-list';
 import { GuardService } from './Services/guard-service';
 import { LoadingService } from './Services/loading';
 import { ErrorService } from './Services/error';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatButton } from '@angular/material/button';
 
 const name = 'Cole';
 const assignmentNum = '2';
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatToolbar, MatButton],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -72,15 +74,12 @@ export class App {
       const dark = this.dark();
       try {
         localStorage.setItem('countryApp.dark', String(dark));
-      } catch {
-
-      }
+      } catch {}
     });
   }
-  protected toggleDark(){
-    this.dark.update(dark => !dark);
+  protected toggleDark() {
+    this.dark.update((dark) => !dark);
   }
-
 }
 
 

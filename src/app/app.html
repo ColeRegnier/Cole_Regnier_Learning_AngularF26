@@ -4,19 +4,22 @@
     <button (click)="errorService.clearError()">Dismiss</button>
   </div>
 }
-<div class="container">
+<mat-toolbar>
   @if (isLoading()) {
     <p>Loading...</p>
   } @else {
     <h3>real fake dark mode status: {{dark() ? 'fake darkmode' : 'real lightmode'}}</h3>
-    <button (click)="toggleDark()">toggle mode</button>
-    <a routerLink="/saved"><button>Saved Countries</button></a>
-    <button (click)="guard.toggle()">@if (guard.guardEnabled() === true) {
+    <button matButton="outlined" (click)="toggleDark()">toggle mode</button>
+    <a matButton="text" routerLink="/saved"><button>Saved Countries</button></a>
+    <button matButton="outlined" (click)="guard.toggle()">@if (guard.guardEnabled() === true) {
       Unlock Editing
     } @else {Lock Editing} </button>
-    <a routerLink="/add" routerLinkActive = "active"><button>Add Country</button></a>
+    <a matButton="outlined" routerLink="/add" routerLinkActive = "active"><button>Add Country</button></a>
     <h3>Countries</h3>
   }
+</mat-toolbar>
+<div class="container">
+
 
 </div>
 
