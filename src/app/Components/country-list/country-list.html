@@ -32,5 +32,13 @@
 
       </app-country-list-item>
     }
+    <mat-paginator
+      [length]="countryList().length"
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="onPage($event)"
+      aria-label="select page"
+      />
   }
 </div>

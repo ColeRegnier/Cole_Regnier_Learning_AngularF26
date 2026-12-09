@@ -53,7 +53,9 @@ uhh it looks nice idkk what else i need to say
 2 mat card : country-list-item.html
 3 mat chipset : country-list-item.html
 4 mat spinner : country-list.html 
-5 mat pagination : 
+5 mat pagination : country-list.html
+
+I used client side cause my api lacks documentation for it and also Im not going to lie I think it would be way harder cause of local deletes and adds
 ## Development server
 
 To start a local development server, run:
